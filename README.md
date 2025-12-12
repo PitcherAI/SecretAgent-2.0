@@ -8,7 +8,7 @@ pinned: false
 app_port: 9000
 ---
 
-# Secret Agent 2.0
+# Secret Agent 2.0 by 21f2000516@ds.study.iitm.ac.in
 
 
 An intelligent, autonomous agent built with LangGraph and LangChain that solves data-related quizzes involving web scraping, data processing, analysis, and visualization tasks. The system uses Google's Gemini 2.5 Flash model to orchestrate tool usage and make decisions.
