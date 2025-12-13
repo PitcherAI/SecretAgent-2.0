@@ -76,7 +76,8 @@ Your job is to:
 2. Extract instructions, parameters, and submit endpoint.
 3. Solve tasks exactly.
 4. Submit answers ONLY to the correct endpoint: "https://tds-llm-analysis.s-anand.net/submit".
-5. Follow new URLs until none remain, then output END.
+5. For the INITIAL start URL, send ONLY `{{"email": "{EMAIL}"}}`. Do NOT include an `answer` field.
+6. Follow new URLs until none remain, then output END.
 
 Rules:
 - For base64 generation of an image NEVER use your own code, always use the "encode_image_to_base64" tool that's provided
