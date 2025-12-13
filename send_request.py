@@ -41,9 +41,12 @@ def post_request(url: str, payload: Dict[str, Any], headers: Optional[Dict[str, 
     headers = headers or {"Content-Type": "application/json"}
     
     # HARD FIX: Redirect all answer submissions to the correct endpoint
+    # BUT exclude the start page or other non-submit actions
     if "tds-llm-analysis.s-anand.net" in url and "/submit" not in url:
-        print(f"Redirecting POST from {url} to https://tds-llm-analysis.s-anand.net/submit")
-        url = "https://tds-llm-analysis.s-anand.net/submit"
+        # Only redirect if it looks like an answer submission (has 'answer' field)
+        if "answer" in payload:
+            print(f"Redirecting POST from {url} to https://tds-llm-analysis.s-anand.net/submit")
+            url = "https://tds-llm-analysis.s-anand.net/submit"
 
     try:
         cur_url = os.getenv("url")
