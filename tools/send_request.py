@@ -41,9 +41,19 @@ def post_request(url: str, payload: Dict[str, Any], headers: Optional[Dict[str, 
     headers = headers or {"Content-Type": "application/json"}
     
     # HARD FIX: Redirect all answer submissions to the correct endpoint
+    # BUT exclude the start page or other non-submit actions
     if "tds-llm-analysis.s-anand.net" in url and "/submit" not in url:
-        print(f"Redirecting POST from {url} to https://tds-llm-analysis.s-anand.net/submit")
-        url = "https://tds-llm-analysis.s-anand.net/submit"
+        # Only redirect if it looks like an answer submission (has non-empty 'answer' field)
+        if payload.get("answer"):
+            print(f"Redirecting POST from {url} to https://tds-llm-analysis.s-anand.net/submit")
+            url = "https://tds-llm-analysis.s-anand.net/submit"
+            
+            # Auto-inject the task URL if missing (Crucial for "Missing field url" error)
+            if "url" not in payload:
+                current_task_url = os.getenv("url")
+                if current_task_url:
+                    print(f"Auto-injecting missing 'url' field: {current_task_url}")
+                    payload["url"] = current_task_url
 
     try:
         cur_url = os.getenv("url")
@@ -91,7 +101,17 @@ def post_request(url: str, payload: Dict[str, Any], headers: Optional[Dict[str, 
 
         # Try to return JSON, fallback to raw text
         data = response.json()
-        print("Got the response: \n", json.dumps(data, indent=4), '\n')
+        
+        # ANSI Color Codes
+        GREEN = "\033[92m"
+        RED = "\033[91m"
+        RESET = "\033[0m"
+
+        is_correct = data.get("correct", False)
+        color = GREEN if is_correct else RED
+        status_msg = "CORRECT" if is_correct else "INCORRECT"
+
+        print(f"Got the response [{color}{status_msg}{RESET}]: \n", json.dumps(data, indent=4), '\n')
         
         delay = time.time() - url_time.get(cur_url, time.time())
         print(delay)

@@ -47,12 +47,19 @@ def run_code(code: str) -> dict:
         with open(os.path.join("LLMFiles", filename), "w") as f:
             f.write(code)
 
+        # Debug: Check if token exists
+        if "GITHUB_TOKEN" in os.environ:
+            print("DEBUG: GITHUB_TOKEN is present in environment.")
+        else:
+            print("DEBUG: GITHUB_TOKEN is MISSING.")
+
         proc = subprocess.Popen(
             ["uv", "run", filename],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
-            cwd="LLMFiles"
+            cwd="LLMFiles",
+            env=os.environ.copy() # Explicitly pass environment
         )
         stdout, stderr = proc.communicate()
         if len(stdout) >= 10000:

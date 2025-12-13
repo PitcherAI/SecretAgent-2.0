@@ -137,7 +137,10 @@ def agent_node(state: AgentState):
         prev_time = float(prev_time)
         diff = cur_time - prev_time
 
-        if diff >= 180 or (offset != "0" and (cur_time - float(offset)) > 90):
+        # SKIP timeout logic for the start page (project2) because we can't submit a "wrong" answer there.
+        is_start_page = "project2" in cur_url and "id=" not in cur_url
+        
+        if not is_start_page and (diff >= 180 or (offset != "0" and (cur_time - float(offset)) > 90)):
             print(f"Timeout exceeded ({diff}s) — instructing LLM to purposely submit wrong answer.")
 
             fail_instruction = """

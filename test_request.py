@@ -1,8 +1,8 @@
 import httpx
 import json
 
-url = "http://localhost:9000/solve"
-# url = "https://secretagent-2-0.onrender.com/solve"
+#url = "http://localhost:9000/solve"
+url = "https://secretagent-2-0.onrender.com/solve"
 
 payload = {
   "email": "21f2000516@ds.study.iitm.ac.in",

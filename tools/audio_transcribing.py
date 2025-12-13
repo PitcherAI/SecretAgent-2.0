@@ -36,9 +36,28 @@ def transcribe_audio(file_path: str) -> str:
             audio_data = recognizer.record(source)
             text = recognizer.recognize_google(audio_data)
 
+
         # If we converted the file, remove temp wav
         if final_path != file_path and os.path.exists(final_path):
             os.remove(final_path)
+
+        # Post-processing: Convert digits to words
+        # The task requires "two one nine" not "219"
+        digit_map = {
+            "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four",
+            "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine"
+        }
+        words = []
+        for word in text.split():
+            if word.isdigit():
+                # Convert each digit in the number to a word
+                # e.g., "219" -> "two one nine"
+                converted = " ".join([digit_map.get(d, d) for d in word])
+                words.append(converted)
+            else:
+                words.append(word)
+        
+        text = " ".join(words)
 
         return text
     except Exception as e:

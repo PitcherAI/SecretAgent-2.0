@@ -19,14 +19,23 @@ def get_rendered_html(url: str) -> dict:
 
             browser.close()
 
+
             # Parse images
             soup = BeautifulSoup(content, "html.parser")
             imgs = [urljoin(url, img["src"]) for img in soup.find_all("img", src=True)]
+            
+            # Extract clean text
+            for script in soup(["script", "style", "meta", "noscript", "header", "footer"]):
+                script.decompose()
+            text_content = soup.get_text(separator="\n", strip=True)
+
             if len(content) > 300000:
                     print("Warning: HTML too large, truncating...")
                     content = content[:300000] + "... [TRUNCATED DUE TO SIZE]"
+            
             return {
                 "html": content,
+                "text_content": text_content, # New field with clean text
                 "images": imgs,
                 "url": url
             }
