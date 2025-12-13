@@ -20,12 +20,14 @@ def transcribe_audio(file_path: str) -> str:
         - Uses Google's free recognize_google() API (requires internet).
     """
     try:
-        # Convert MP3 → WAV if needed
+        # Convert MP3/OPUS → WAV if needed
         file_path = os.path.join("LLMFiles", file_path)
         final_path = file_path
-        if file_path.lower().endswith(".mp3"):
-            sound = AudioSegment.from_mp3(file_path)
-            final_path = file_path.replace(".mp3", ".wav")
+        
+        ext = os.path.splitext(file_path)[1].lower()
+        if ext in [".mp3", ".opus", ".ogg"]:
+            sound = AudioSegment.from_file(file_path) # pydub handles format detection
+            final_path = file_path.rsplit(".", 1)[0] + ".wav"
             sound.export(final_path, format="wav")
 
         # Speech recognition

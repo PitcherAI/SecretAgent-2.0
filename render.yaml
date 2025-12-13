@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: secret-agent
+    env: docker
+    plan: free
+    dockerContext: .
+    envVars:
+      - key: EMAIL
+        sync: false
+      - key: SECRET
+        sync: false
+      - key: AIPIPE_TOKEN
+        sync: false
+      - key: PORT
+        value: 10000

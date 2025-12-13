@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+playwright
+httpx
+openai
+langgraph
+langchain
+langchain-core
+python-dotenv
+langchain-google-genai
+beautifulsoup4
+pytesseract
+Pillow
+SpeechRecognition
+pydub
+langchain-openai
