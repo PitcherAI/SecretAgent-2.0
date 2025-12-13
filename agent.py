@@ -95,7 +95,7 @@ Specific Task Hints:
 - For Audio tasks: The file might be .opus or .mp3. The `transcribe_audio` tool handles conversion automatically and converts digits to words (e.g., "219" -> "two one nine").
 - For GitHub tasks: 
     1. Try to use `web_scraper` to find the correct API URL (look for recursive tree).
-    2. If you use `run_code` to fetch the JSON tree, CHECK for `os.getenv("GITHUB_TOKEN")`. If it exists, use it in your headers: `{"Authorization": f"Bearer {token}"}`.
+    2. If you use `run_code` to fetch the JSON tree, CHECK for `os.getenv("GITHUB_TOKEN")`. If it exists, use it in your headers: `{{"Authorization": f"Bearer {token}"}}`.
     3. If you hit rate limits (403), fallback to scraping the file list directly from the rendered HTML using `web_scraper` or `beautifulsoup` in `run_code`.
 """
 
