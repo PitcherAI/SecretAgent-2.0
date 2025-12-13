@@ -91,7 +91,17 @@ def post_request(url: str, payload: Dict[str, Any], headers: Optional[Dict[str, 
 
         # Try to return JSON, fallback to raw text
         data = response.json()
-        print("Got the response: \n", json.dumps(data, indent=4), '\n')
+        
+        # ANSI Color Codes
+        GREEN = "\033[92m"
+        RED = "\033[91m"
+        RESET = "\033[0m"
+
+        is_correct = data.get("correct", False)
+        color = GREEN if is_correct else RED
+        status_msg = "CORRECT" if is_correct else "INCORRECT"
+
+        print(f"Got the response [{color}{status_msg}{RESET}]: \n", json.dumps(data, indent=4), '\n')
         
         delay = time.time() - url_time.get(cur_url, time.time())
         print(delay)

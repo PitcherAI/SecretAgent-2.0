@@ -42,9 +42,9 @@ TOOLS = [
 # LLM INIT
 # -------------------------------------------------
 rate_limiter = InMemoryRateLimiter(
-    requests_per_second=4 / 60,
-    check_every_n_seconds=1,
-    max_bucket_size=4
+    requests_per_second=10 / 60,
+    check_every_n_seconds=0.1,
+    max_bucket_size=10
 )
 
 from langchain_openai import ChatOpenAI
@@ -152,31 +152,31 @@ def agent_node(state: AgentState):
             return {"messages": [result]}
     # --- TIME HANDLING END ---
 
-    # trimmed_messages = trim_messages(
-    #     messages=messages,
-    #     max_tokens=MAX_TOKENS,
-    #     strategy="last",
-    #     include_system=True,
-    #     start_on="human",
-    #     token_counter=llm, 
-    # )
+    trimmed_messages = trim_messages(
+        messages=messages,
+        max_tokens=MAX_TOKENS,
+        strategy="last",
+        include_system=True,
+        start_on="human",
+        token_counter=llm, 
+    )
     
-    # # Better check: Does it have a HumanMessage?
-    # has_human = any(msg.type == "human" for msg in trimmed_messages)
+    # Better check: Does it have a HumanMessage?
+    has_human = any(msg.type == "human" for msg in trimmed_messages)
     
-    # if not has_human:
-    #     print("WARNING: Context was trimmed too far. Injecting state reminder.")
-    #     # We remind the agent of the current URL from the environment
-    #     current_url = os.getenv("url", "Unknown URL")
-    #     reminder = HumanMessage(content=f"Context cleared due to length. Continue processing URL: {current_url}")
-    #     
-    #     # We append this to the trimmed list (temporarily for this invoke)
-    #     trimmed_messages.append(reminder)
+    if not has_human:
+        print("WARNING: Context was trimmed too far. Injecting state reminder.")
+        # We remind the agent of the current URL from the environment
+        current_url = os.getenv("url", "Unknown URL")
+        reminder = HumanMessage(content=f"Context cleared due to length. Continue processing URL: {current_url}")
+        
+        # We append this to the trimmed list (temporarily for this invoke)
+        trimmed_messages.append(reminder)
     # ----------------------------------------
 
-    print(f"--- INVOKING AGENT (Context: {len(messages)} items) ---")
+    print(f"--- INVOKING AGENT (Context: {len(trimmed_messages)} items) ---")
     
-    result = llm.invoke(messages)
+    result = llm.invoke(trimmed_messages)
 
     return {"messages": [result]}
 
