@@ -49,9 +49,17 @@ rate_limiter = InMemoryRateLimiter(
 
 from langchain_openai import ChatOpenAI
 
+
+token = os.getenv("AIPIPE_TOKEN")
+if not token:
+    print("CRITICAL WARNING: AIPIPE_TOKEN environment variable is not set! The agent will fail when invoked.")
+    # Use a dummy token to allow the app to start up (and pass port binding checks)
+    # instead of crashing immediately at import time.
+    token = "missing-token-placeholder"
+
 llm = ChatOpenAI(
     model="gpt-4o-mini",
-    api_key=os.getenv("AIPIPE_TOKEN"),
+    api_key=token,
     base_url="https://aipipe.org/openai/v1",
     rate_limiter=rate_limiter
 ).bind_tools(TOOLS)
